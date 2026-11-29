@@ -1,0 +1,17 @@
+model,features,val_accuracy,val_macro_f1
+LightGBM,Full pipeline (all features),0.7889,0.3559
+LightGBM,Text only (TF-IDF 1-2 grams),0.7801,0.2932
+LightGBM,No text (numeric + categorical only),0.7676,0.24
+LightGBM,"Raw columns only, no engineered features",0.7841,0.3367
+LightGBM,"- text statistics (length, !, ?)",0.7848,0.324
+LightGBM,"- vote features (net votes, rep x votes)",0.7878,0.3263
+LightGBM,- time features,0.7874,0.332
+LightGBM,- bigrams (unigrams only),0.7907,0.3501
+Logistic Regression,Full pipeline (all features),0.7841,0.356
+Logistic Regression,Text only (TF-IDF 1-2 grams),0.7775,0.2748
+Logistic Regression,No text (numeric + categorical only),0.7683,0.2456
+Logistic Regression,"Raw columns only, no engineered features",0.7823,0.3361
+Logistic Regression,"- text statistics (length, !, ?)",0.7808,0.3248
+Logistic Regression,"- vote features (net votes, rep x votes)",0.7845,0.3476
+Logistic Regression,- time features,0.7848,0.3688
+Logistic Regression,- bigrams (unigrams only),0.7804,0.351

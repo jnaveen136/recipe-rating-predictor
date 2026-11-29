@@ -23,6 +23,8 @@ Validation = 20% stratified hold-out. Tuning used 3-fold CV on the training spli
 
 **Read the baseline first.** 76% of reviews are 5-star, so always predicting 5 already scores 0.761 accuracy. That's why macro-F1, which weights all six classes equally, is reported alongside accuracy. The models mainly improve on the rare 0–4 star classes. Rating 0 means the user commented *without* leaving a rating.
 
+**Which features matter?** A feature ablation ([`results/ablation.md`](results/ablation.md)) shows that the review text carries most of the signal: TF-IDF raises macro-F1 from 0.24 to 0.36. Engineered features add a modest +0.02, mostly from text statistics (review length, `!` and `?` counts). Time features don't help.
+
 ## Approach
 
 ```
@@ -44,8 +46,9 @@ data/                  train.csv, test.csv, sample.csv (submission format)
 src/features.py        feature engineering + preprocessing ColumnTransformer
 src/models.py          model definitions and the stacking ensemble
 src/train.py           end-to-end: compare → tune → stack → submission
+src/ablation.py        feature-group ablation → results/ablation.csv (see results/ablation.md)
 notebooks/             EDA and walkthrough (reads results produced by src/train.py)
-results/               model_comparison.csv, classification report, best params, submission.csv
+results/               model comparison, classification report, best params, ablation, submission.csv
 image/                 model comparison and confusion matrix plots
 ```
 
@@ -55,6 +58,7 @@ image/                 model comparison and confusion matrix plots
 pip install -r requirements.txt
 python -m src.train          # full run with tuning (~30–40 min on 4 CPUs)
 python -m src.train --fast   # no tuning (~10 min)
+python -m src.ablation       # feature ablation (~6 min)
 jupyter notebook notebooks/recipe_rating_prediction.ipynb
 ```
 
