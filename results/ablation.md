@@ -26,4 +26,4 @@ Reference: always predicting 5 → accuracy 0.761, macro-F1 0.144.
 ## Caveat: noise
 The validation set has 2,728 reviews (one review = 0.04 accuracy points). The standard error of accuracy near 0.79 is ≈ ±0.8 points, so **accuracy differences under one point are not significant**. Macro-F1 is also noisy, because class 2 has only 35 validation examples. To settle the small effects, repeat this across several seeds or CV folds.
 
-The larger improvements in this project came from elsewhere: removing harmful features (TF-IDF on `CommentID`, IDs treated as numbers) and stacking (macro-F1 0.384, accuracy 0.798).
+The largest single gain beyond features comes from the stacking ensemble (macro-F1 0.384, accuracy 0.798; see the main results table).
